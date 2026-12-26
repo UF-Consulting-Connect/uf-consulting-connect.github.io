@@ -18,7 +18,7 @@ const format = (date: string, options: Intl.DateTimeFormatOptions) =>
         <p class="type">{event.type}</p>
         <p>{event.description}</p>
       </div>
-      {event.registrationLink && <ActionLink link={event.registrationLink} label="Register" variant="outline" />}
+      {event.registrationLink && <ActionLink link={event.registrationLink} label="Register" />}
     </li>
   ))}
 </ul>

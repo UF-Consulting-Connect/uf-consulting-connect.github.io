@@ -1,27 +1,29 @@
-/* DESIGN TOKENS: change colors, type, and spacing here, nowhere else. */
+/*
+ * DESIGN TOKENS: change colors, type, and spacing here, nowhere else.
+ * Values match warrington.ufl.edu (measured December 2026).
+ */
 :root {
   /* University of Florida palette */
-  --navy: #011a3d;
-  --blue: #0021a5;
-  --blue-dark: #001a80;
-  --orange: #fa4616; /* 3.4:1 on white: decoration and large areas, never small text */
+  --navy: #011a3d;   /* headings, header, banners, buttons */
+  --blue: #0f229a;   /* links inside text only */
+  --orange: #fa4616; /* accents only: too light for small text on white */
 
   /* Neutrals */
   --white: #fff;
   --mist: #f2f7f9;
   --line: #d0d5d9;
-  --line-strong: #6f7b87; /* 4.3:1 on white, for form controls */
-  --text: #1d2733;
+  --line-strong: #6f7b87; /* form controls */
+  --text: #000;
   --text-muted: #4a5663;
 
-  /* Typography */
-  --font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
-  --size-small: 0.9375rem;
-  --size-body: 1.0625rem;
-  --size-lead: 1.25rem;
+  /* Typography: phone size to desktop size */
+  --font: 'IBM Plex Sans', sans-serif;
+  --size-small: 0.875rem;
+  --size-body: 1rem;
+  --size-lead: clamp(1.375rem, 1.285rem + 0.38vw, 1.625rem);
   --size-h3: 1.25rem;
-  --size-h2: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
-  --size-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --size-h2: clamp(1.875rem, 1.83rem + 0.19vw, 2rem);
+  --size-h1: clamp(2.25rem, 1.98rem + 1.17vw, 3rem);
 
   /* Spacing and layout */
   --space-1: 0.5rem;
@@ -29,8 +31,10 @@
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
-  --space-6: 4.5rem;
-  --page: 75rem;
-  --measure: 44rem;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --space-6: clamp(3.5rem, 2.6rem + 3.8vw, 6rem);
+  --page: 80rem;
+  --measure: 44.375rem;
+  --gutter: clamp(1.5rem, 0.27rem + 5.26vw, 5rem);
+  --header-height: 7.75rem;
 }
+@media (max-width: 62rem) { :root { --header-height: 5.5rem; } }

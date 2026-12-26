@@ -1,9 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
+import Banner from '../components/Banner.astro';
+import { site } from '../lib/content';
 import { href } from '../lib/links';
 ---
 <Base title="Page not found" noindex>
-  <PageHeader title="Page not found" summary="This page may have moved, or the address may be mistyped." />
-  <div class="container section"><a class="button" href={href('/')}>Go to the home page</a></div>
+  <Banner title="Page not found" image={site.bannerImage} />
+  <div class="container section prose-404">
+    <p>This page may have moved, or the address may be mistyped.</p>
+    <a class="button" href={href('/')}>Go to the home page</a>
+  </div>
 </Base>
+
+<style>.prose-404 p { margin-bottom: 1.5rem; }</style>

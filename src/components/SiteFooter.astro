@@ -1,26 +1,39 @@
 ---
-import { site } from '../lib/content';
-import { href } from '../lib/links';
+import ExternalIcon from './ExternalIcon.astro';
+import { organizations, site } from '../lib/content';
+import { href, isExternal } from '../lib/links';
+const { casebook, hireWarrington } = site;
+const columns = [
+  { heading: 'Explore', links: site.navigation.map(({ label, path }) => ({ label, link: path })) },
+  {
+    heading: 'Career resources',
+    links: [
+      { label: 'UF Consulting Casebook', link: casebook.link },
+      { label: 'HIREWarrington', link: hireWarrington.link },
+    ].filter(({ link }) => link),
+  },
+  {
+    heading: 'Student organizations',
+    links: organizations.items.filter((o) => o.instagram).map((o) => ({ label: o.name, link: o.instagram })),
+  },
+].filter(({ links }) => links.length > 0);
 ---
-<footer class="site-footer on-navy">
-  <div class="container inner">
-    <div class="about">
-      <p class="name">{site.name}</p>
-      <p>{site.footerNotice}</p>
-    </div>
-    <nav aria-label="Footer">
-      <ul>{site.navigation.map((item) => <li><a href={href(item.path)}>{item.label}</a></li>)}</ul>
-    </nav>
+<footer>
+  <div class="container columns">
+    {columns.map(({ heading, links }) => (
+      <div>
+        <h2>{heading}</h2>
+        <ul>{links.map(({ label, link }) => <li><a href={href(link)}>{label}{isExternal(link) && <ExternalIcon />}</a></li>)}</ul>
+      </div>
+    ))}
   </div>
+  <div class="bottom on-navy"><p class="container">{site.name}</p></div>
 </footer>
 
 <style>
-  .site-footer { background: var(--navy); color: var(--white); border-top: 4px solid var(--orange); font-size: var(--size-small); }
-  .inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); padding-block: var(--space-5); }
-  .about { max-width: 34rem; }
-  .name { margin-bottom: var(--space-1); font-size: 1.125rem; font-weight: 600; }
-  ul { columns: 2; column-gap: var(--space-5); }
-  a { display: inline-block; padding-block: 0.3rem; color: inherit; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  @media (max-width: 48rem) { .inner { grid-template-columns: 1fr; } }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--space-4) var(--space-5); padding-bottom: var(--space-4); }
+  h2 { margin-bottom: 0.75rem; font-size: 1.125rem; font-weight: 500; }
+  li a { display: block; padding-block: 0.5rem; border-bottom: 1px solid var(--mist); color: var(--text); font-weight: 300; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .bottom { padding-block: 1rem; background: var(--navy); color: var(--white); font-size: var(--size-small); font-weight: 500; }
 </style>

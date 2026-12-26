@@ -1,5 +1,8 @@
 # HOME PAGE
 
+# Large title over the banner photo.
+bannerTitle: University of Florida Consulting Connect
+
 heading: Welcome to the University of Florida Consulting Connect!
 intro: >-
   The University of Florida Warrington College of Business Consulting Connect
@@ -25,6 +28,5 @@ cards:
     description: Build your case interviewing skills with casebooks and self-study resources.
     path: /prepare/
   - title: Peer Casing Portal
-    description: Preview a tool for finding other UF students to practice cases with.
-    note: In development
+    description: Connect with other UF students and practice cases together.
     path: /peer-casing-portal/

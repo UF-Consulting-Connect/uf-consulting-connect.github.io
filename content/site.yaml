@@ -12,17 +12,14 @@ description: >-
   A central hub for University of Florida students exploring, preparing for,
   and pursuing a career in consulting.
 
-# Official UF or Warrington logo for the header. Put the approved file in
-# content/images/ and type its file name here, e.g. "uf-logo.svg".
-# Leave as "" to show the text-only site name.
-headerLogo: ""
+# Square logo at the top left of every page (a file in content/images/).
+# Leave as "" to show the site name only.
+headerLogo: uf-logo.png
 headerLogoAlt: University of Florida
 
-# Shown at the bottom of every page.
-footerNotice: >-
-  UF Consulting Connect is a student-led initiative supporting the University
-  of Florida consulting community. It is not an official University of Florida
-  website.
+# Wide photo behind the page titles (a file in content/images/).
+# The homepage photo is set separately in home.yaml.
+bannerImage: banner-campus.jpg
 
 # THE CASEBOOK: replace once a year (see "Replace the casebook" in README.md).
 # "link" can be a web address (https://...) or a PDF placed in
@@ -35,7 +32,7 @@ casebook:
 
 hireWarrington:
   buttonLabel: Go to HIREWarrington
-  link: ""
+  link: https://warrington-ufl.12twenty.com/login
 
 navigation:
   - label: Home

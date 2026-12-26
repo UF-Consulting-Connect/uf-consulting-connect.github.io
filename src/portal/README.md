@@ -1,16 +1,28 @@
 # Peer Casing Portal
 
-A frontend prototype. It uses fictional profiles, makes no network requests,
-and stores nothing.
+**On the website now:** the sign-in form (`SignIn.astro`, text in
+`/content/portal.yaml`). Sign-in is not connected yet. The form checks for a
+UFL address, then says sign-in is unavailable. It sends and stores nothing.
+
+**Never add a password field to this site.** Students should enter their UF
+password only on UF's own sign-in page. When sign-in is approved, the button
+should send them there.
+
+**Kept for later, not on the website:** a working design for the signed-in
+portal, with partner search, profiles, and practice requests. To preview it,
+use `<PeerCasingPortal />` in place of `<SignIn />` in
+`src/pages/peer-casing-portal.astro` on your own computer.
 
 | File | Job |
 | --- | --- |
-| `PeerCasingPortal.astro` | Markup and styles |
+| `SignIn.astro` | The live sign-in form |
+| `PeerCasingPortal.astro` | Prototype markup and styles |
 | `portal.ts` | Interface behavior (tabs, filters, dialogs, preview) |
 | `filter.ts` | Search and filter rules (tested in `tests/filter.test.ts`) |
 | `service.ts` | The only connection to data. `DemoService` is the prototype version |
 | `types.ts` | The shape of a profile and a practice request |
-| `/content/portal.yaml` | Notice, filter choices, fictional profiles |
+| `/content/portal.yaml` | Live page text |
+| `/content/portal-prototype.yaml` | Prototype notice, filter choices, fictional profiles |
 
 ## Making it real
 

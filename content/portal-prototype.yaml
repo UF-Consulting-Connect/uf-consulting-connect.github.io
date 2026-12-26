@@ -1,0 +1,76 @@
+# PORTAL PROTOTYPE: NOT SHOWN ON THE WEBSITE
+#
+# Sample data for the partner search design kept in src/portal/, ready for when
+# the portal's functionality is developed. Every profile is fictional. Never add
+# a real student here: this file is public.
+
+notice:
+  heading: This portal is under development
+  text: >-
+    You are viewing a design prototype. Every profile is fictional, nothing you
+    enter is saved or sent, and no real practice sessions can be requested yet.
+
+# The choices offered in the filters and forms.
+options:
+  experience: [Beginner, Intermediate, Advanced]
+  timeline: [Spring 2027, Fall 2027, Spring 2028]
+  availability: [Weekday mornings, Weekday afternoons, Weekday evenings, Weekends]
+  format: [Virtual, In person]
+
+fictionalProfiles:
+  - name: Avery Example
+    graduationYear: 2029
+    major: Finance
+    experience: Beginner
+    timeline: Spring 2027
+    availability: [Weekday evenings, Weekends]
+    format: [Virtual, In person]
+  - name: Jordan Sample
+    graduationYear: 2028
+    major: Industrial & Systems Engineering
+    experience: Advanced
+    timeline: Spring 2027
+    availability: [Weekday mornings, Weekday afternoons]
+    format: [In person]
+  - name: Riley Demo
+    graduationYear: 2028
+    major: Economics
+    experience: Intermediate
+    timeline: Fall 2027
+    availability: [Weekday afternoons, Weekends]
+    format: [Virtual]
+  - name: Casey Placeholder
+    graduationYear: 2030
+    major: Marketing
+    experience: Beginner
+    timeline: Spring 2028
+    availability: [Weekday afternoons]
+    format: [Virtual, In person]
+  - name: Morgan Prototype
+    graduationYear: 2029
+    major: Information Systems
+    experience: Intermediate
+    timeline: Spring 2027
+    availability: [Weekday mornings, Weekday evenings]
+    format: [Virtual]
+  - name: Quinn Mockup
+    graduationYear: 2028
+    major: Political Science
+    experience: Beginner
+    timeline: Fall 2027
+    availability: [Weekends]
+    format: [In person]
+  - name: Taylor Testcase
+    graduationYear: 2029
+    major: Statistics
+    experience: Advanced
+    timeline: Fall 2027
+    availability: [Weekday evenings]
+    format: [Virtual, In person]
+  - name: Skyler Specimen
+    graduationYear: 2030
+    major: Biology
+    experience: Intermediate
+    timeline: Spring 2028
+    availability: [Weekday mornings, Weekends]
+    format: [Virtual, In person]

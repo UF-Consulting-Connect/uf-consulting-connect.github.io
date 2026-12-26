@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
+import Banner from '../components/Banner.astro';
+import Intro from '../components/Intro.astro';
 import SectionNav from '../components/SectionNav.astro';
 import Section from '../components/Section.astro';
 import ActionLink from '../components/ActionLink.astro';
@@ -10,20 +11,17 @@ import { prepare as page, site } from '../lib/content';
 const { intro, selfStudy, resourceSections } = page;
 ---
 <Base title={page.title} description={page.summary}>
-  <PageHeader title={page.title} summary={page.summary} />
+  <Banner title={page.title} image={site.bannerImage} />
   <SectionNav headings={[intro.heading, selfStudy.heading, ...resourceSections.map((s) => s.heading)]} />
 
-  <Section heading={intro.heading}>
-    <div class="prose">
-      {intro.paragraphs.map((text) => <p>{text}</p>)}
-      <p><ActionLink link={site.hireWarrington.link} label={site.hireWarrington.buttonLabel} /></p>
-    </div>
-  </Section>
+  <Intro heading={intro.heading} lead={page.summary} paragraphs={intro.paragraphs}>
+    <ActionLink link={site.hireWarrington.link} label={site.hireWarrington.buttonLabel} />
+  </Intro>
 
-  <Section heading={selfStudy.heading} intro={selfStudy.intro} mist><CasebookFeature level={3} /></Section>
+  <Section heading={selfStudy.heading} intro={selfStudy.intro}><CasebookFeature level={3} /></Section>
 
-  {resourceSections.map((section, index) => (
-    <Section heading={section.heading} intro={section.intro} mist={index % 2 === 1}>
+  {resourceSections.map((section) => (
+    <Section heading={section.heading} intro={section.intro}>
       <ResourceList items={section.items} />
     </Section>
   ))}

@@ -1,10 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
-import PeerCasingPortal from '../portal/PeerCasingPortal.astro';
-import { portal } from '../lib/content';
+import Banner from '../components/Banner.astro';
+import SignIn from '../portal/SignIn.astro';
+import { portal as page, site } from '../lib/content';
 ---
-<Base title={portal.title} description={portal.summary}>
-  <PageHeader title={portal.title} summary={portal.summary} />
-  <PeerCasingPortal />
+<Base title={page.title} description={page.summary}>
+  <Banner title={page.title} image={site.bannerImage} />
+  <div class="portal">
+    <div class="container">
+      <p>{page.summary}</p>
+      <SignIn />
+    </div>
+  </div>
 </Base>
+
+<style>
+  .portal { padding-top: var(--space-6); }
+  .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-4) var(--space-6); }
+  .container > p { color: var(--navy); font-size: var(--size-lead); font-weight: 300; }
+  @media (max-width: 62rem) { .container { grid-template-columns: minmax(0, 1fr); } }
+</style>

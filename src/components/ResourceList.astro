@@ -15,6 +15,7 @@ interface Props { items: { name: string; description: string; link: string }[] }
 
 <style>
   ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: var(--space-3); }
-  li { padding: var(--space-3); background: var(--white); border: 1px solid var(--line); }
+  li { padding: var(--space-3); background: var(--mist); }
+  h3 a { color: inherit; }
   p { margin-top: var(--space-1); }
 </style>

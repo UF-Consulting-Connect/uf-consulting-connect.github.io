@@ -1,20 +1,19 @@
 ---
 import { href } from '../lib/links';
-interface Props { title: string; description: string; note?: string; path: string }
-const { title, description, note, path } = Astro.props;
+interface Props { title: string; description: string; path: string }
+const { title, description, path } = Astro.props;
 ---
 <li class="nav-card">
   <h3><a href={href(path)}>{title}</a></h3>
   <p>{description}</p>
-  {note && <p class="note">{note}</p>}
 </li>
 
 <style>
-  .nav-card { position: relative; padding: var(--space-3); background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--blue); }
-  .nav-card:hover { border-color: var(--blue); }
+  .nav-card { position: relative; padding: var(--space-3); background: var(--mist); }
+  a { color: inherit; text-decoration: none; }
+  .nav-card:hover a { text-decoration: underline 0.125rem; }
   a::after { content: ''; position: absolute; inset: 0; }
   a:focus-visible { outline: none; }
-  a:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 3px; }
+  a:focus-visible::after { outline: 3px solid var(--navy); outline-offset: 3px; }
   p { margin-top: var(--space-1); }
-  .note { font-size: var(--size-small); font-weight: 500; color: var(--text-muted); }
 </style>

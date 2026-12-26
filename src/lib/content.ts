@@ -73,19 +73,20 @@ export const site = load('site.yaml', z.object({
   description: required,
   headerLogo: optionalImage,
   headerLogoAlt: optional,
-  footerNotice: required,
+  bannerImage: image,
   casebook: z.object({ title: required, producedBy: optional, buttonLabel: required, link: optionalLink }),
   hireWarrington: z.object({ buttonLabel: required, link: optionalLink }),
   navigation: z.array(z.object({ label: required, path })),
 }));
 
 export const home = load('home.yaml', z.object({
+  bannerTitle: required,
   heading: required,
   intro: required,
   heroImage: image,
   heroImageAlt: required,
   cardsHeading: required,
-  cards: z.array(z.object({ title: required, description: required, note: optional, path })),
+  cards: z.array(z.object({ title: required, description: required, path })),
 }));
 
 export const consulting101 = load('consulting-101.yaml', z.object({
@@ -105,7 +106,11 @@ export const faqs = load('faqs.yaml', z.object({
   closing: required,
 }));
 
-export const consultingAtUf = load('consulting-at-uf.yaml', z.object({ title: required, summary: required }));
+export const consultingAtUf = load('consulting-at-uf.yaml', z.object({
+  title: required,
+  introHeading: required,
+  summary: required,
+}));
 
 export const organizations = load('organizations.yaml', z.object({
   heading: required,
@@ -172,6 +177,11 @@ const choices = z.array(required).min(1);
 export const portal = load('portal.yaml', z.object({
   title: required,
   summary: required,
+  signIn: z.object({ heading: required, text: required, buttonLabel: required, unavailableMessage: required }),
+}));
+
+/** Sample data for the unpublished portal prototype in src/portal/. */
+export const portalPrototype = load('portal-prototype.yaml', z.object({
   notice: z.object({ heading: required, text: required }),
   options: z.object({ experience: choices, timeline: choices, availability: choices, format: choices }),
   fictionalProfiles: z.array(z.object({

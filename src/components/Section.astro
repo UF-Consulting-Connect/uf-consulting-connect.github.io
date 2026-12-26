@@ -1,11 +1,11 @@
 ---
 /** A page section with a heading that can be linked to. */
 import { slugify } from '../lib/links';
-interface Props { heading: string; intro?: string; mist?: boolean }
-const { heading, intro, mist } = Astro.props;
+interface Props { heading: string; intro?: string }
+const { heading, intro } = Astro.props;
 const id = slugify(heading);
 ---
-<section id={id} class:list={['section', mist && 'section--mist']} aria-labelledby={`${id}-heading`}>
+<section id={id} class="section" aria-labelledby={`${id}-heading`}>
   <div class="container">
     <h2 id={`${id}-heading`}>{heading}</h2>
     {intro && <p class="section__intro">{intro}</p>}

@@ -1,0 +1,27 @@
+---
+/** First block under the banner: heading on the left, text on the right. */
+import { slugify } from '../lib/links';
+interface Props { heading: string; lead: string; paragraphs?: string[] }
+const { heading, lead, paragraphs = [] } = Astro.props;
+const id = slugify(heading);
+---
+<section id={id} class="intro" aria-labelledby={`${id}-heading`}>
+  <div class="container">
+    <h2 id={`${id}-heading`}>{heading}</h2>
+    <div class="text">
+      <p class="lead">{lead}</p>
+      {paragraphs.map((text) => <p>{text}</p>)}
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro { padding-top: var(--space-6); background: linear-gradient(var(--mist), var(--white)); }
+  .container { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: var(--space-4) var(--space-6); }
+  .lead { font-size: var(--size-lead); font-weight: 300; }
+  .text > :global(* + *) { margin-top: 1rem; }
+  .text > .lead + :global(*) { margin-top: 1.625rem; }
+  .text > :global(.button) { margin-top: 1.5rem; }
+  @media (max-width: 62rem) { .container { grid-template-columns: minmax(0, 1fr); } }
+</style>

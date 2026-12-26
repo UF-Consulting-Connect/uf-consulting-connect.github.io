@@ -1,8 +1,7 @@
 # UF Consulting Connect
 
 A central hub for University of Florida students exploring, preparing for, and
-pursuing a career in consulting. It is a student-led initiative and not an
-official University of Florida website.
+pursuing a career in consulting. It is a student-led initiative.
 
 **Most updates only need the files in [`content/`](content/).** You can edit
 them on GitHub in your browser, with nothing to install.
@@ -24,8 +23,6 @@ published before this list is finished.
 | Needed | Where it goes |
 | --- | --- |
 | Casebook link or PDF | `content/site.yaml` |
-| HIREWarrington link | `content/site.yaml` |
-| Official UF or Warrington logo file, with written approval | `content/images/`, then `headerLogo` in `content/site.yaml` |
 | Descriptions, applications, and contacts for GSCO, Rem on Campus, and 180 Degrees | `content/organizations.yaml` |
 | Descriptions and applications for both competition teams; website and contact for Business Ethics | `content/opportunities.yaml` |
 | Darden, Wharton, and Ross casebook links | `content/prepare.yaml` |
@@ -36,9 +33,9 @@ Also confirm:
 - Everyone in the homepage photo, and the photographer, agrees to its public use.
 - Each organization agrees to its logo being shown.
 - Each named contact agrees to their name and email being public.
-- If a UF logo is used, that UF accepts it alongside the footer's "not an
-  official University of Florida website" notice, and that the welcome text
-  naming Warrington is acceptable.
+- UF has approved, in writing, the UF logo, the Warrington-style design, and the
+  welcome text naming Warrington. Keep that approval where the next team can
+  find it.
 
 ## Update content
 
@@ -53,10 +50,10 @@ Also confirm:
 | Events and deadlines | `content/events.yaml` |
 | Questions and answers, including recruiting timelines | `content/faqs.yaml` |
 | External resources and public casebooks | `content/prepare.yaml` |
-| Casebook, HIREWarrington link, logo, menu, footer notice | `content/site.yaml` |
+| Casebook, HIREWarrington link, logo, page banner photo, menu | `content/site.yaml` |
 | Homepage text and photo | `content/home.yaml` |
 | Consulting 101 text and firm types | `content/consulting-101.yaml` |
-| Portal notice and sample profiles | `content/portal.yaml` |
+| Portal text and sign-in message | `content/portal.yaml` |
 
 Each file starts with instructions.
 
@@ -172,14 +169,15 @@ scripts/, tests/    Automatic checks
 
 **Technology.** [Astro](https://astro.build/), an open-source tool that produces
 plain HTML and CSS. JavaScript is used only for the phone menu, hiding past
-events, and the portal. Other dependencies: `yaml` (reads the content files),
+events, and the portal sign-in form. Other dependencies: `yaml` (reads the content files),
 IBM Plex Sans (the font, served from this site), and Astro's sitemap add-on.
 There is no database, tracking, or cookies.
 
 **Add a page.** Copy a file in `src/pages/`, create its content file and a
 matching entry in `src/lib/content.ts`, then add it to `navigation` in `site.yaml`.
 
-**Design rules.** Change colors only in `tokens.css`. Do not use UF orange for
+**Design rules.** The colors, type sizes, spacing, and layouts follow
+warrington.ufl.edu. Headings are always navy. Change colors only in `tokens.css`. Do not use UF orange for
 small text on white, or white text on orange: both fail contrast requirements.
 
 **Accessibility.** The target is WCAG 2.2 AA. When editing, describe every photo,
@@ -191,7 +189,7 @@ need to be accessible too, including the casebook.
 | When | What |
 | --- | --- |
 | Each semester | Update organizations, contacts, deadlines, and events. Click every external link. |
-| Each year | Replace the casebook. Review the FAQ timelines. Update the portal's sample dates. |
+| Each year | Replace the casebook. Review the FAQ timelines. Update the portal sign-in once it is connected. |
 | Twice a year | Run `npm outdated` and `npm audit`, update packages, and check the site before publishing. |
 | At handover | Give the new team admin access to the repository and domain before anyone leaves. |
 

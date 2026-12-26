@@ -1,16 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
+import Banner from '../components/Banner.astro';
+import Intro from '../components/Intro.astro';
 import SectionNav from '../components/SectionNav.astro';
 import Section from '../components/Section.astro';
 import CardGrid from '../components/CardGrid.astro';
 import ProfileCard from '../components/ProfileCard.astro';
 import EventList from '../components/EventList.astro';
-import { consultingAtUf as page, organizations, opportunities, events } from '../lib/content';
+import { consultingAtUf as page, organizations, opportunities, events, site } from '../lib/content';
 ---
 <Base title={page.title} description={page.summary}>
-  <PageHeader title={page.title} summary={page.summary} />
+  <Banner title={page.title} image={site.bannerImage} />
   <SectionNav headings={[organizations.heading, opportunities.heading, events.heading]} />
+
+  <Intro heading={page.introHeading} lead={page.summary} />
 
   <Section heading={organizations.heading}>
     <CardGrid>
@@ -35,7 +38,7 @@ import { consultingAtUf as page, organizations, opportunities, events } from '..
     </CardGrid>
   </Section>
 
-  <Section heading={opportunities.heading} mist>
+  <Section heading={opportunities.heading}>
     <CardGrid min="22rem">
       {opportunities.items.map((item) => (
         <ProfileCard

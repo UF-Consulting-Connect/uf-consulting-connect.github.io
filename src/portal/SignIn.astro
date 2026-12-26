@@ -1,0 +1,41 @@
+---
+/**
+ * Portal sign-in. Real sign-in is not connected yet: this checks that the
+ * address is a UFL one, then says sign-in is unavailable. It never sends or
+ * stores the address. Do not add a password field here; passwords belong only
+ * on UF's own sign-in page (see README.md).
+ */
+import { portal } from '../lib/content';
+const { signIn } = portal;
+---
+<form id="sign-in" novalidate data-unavailable={signIn.unavailableMessage}>
+  <h2>{signIn.heading}</h2>
+  <p>{signIn.text}</p>
+  <label for="ufl-email">UFL email</label>
+  {/* No "name" attribute, so the address can never end up in a web address. */}
+  <input id="ufl-email" type="email" autocomplete="email" placeholder="name@ufl.edu" aria-describedby="sign-in-status" required />
+  <button class="button" type="submit">{signIn.buttonLabel}</button>
+  <p id="sign-in-status" class="status" role="status"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#sign-in')!;
+  const email = document.querySelector<HTMLInputElement>('#ufl-email')!;
+  const status = document.querySelector<HTMLElement>('#sign-in-status')!;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const valid = /^[^\s@]+@([a-z0-9-]+\.)*ufl\.edu$/i.test(email.value.trim());
+    email.setAttribute('aria-invalid', String(!valid));
+    status.textContent = valid ? form.dataset.unavailable! : 'Enter an email address that ends in ufl.edu.';
+    if (!valid) email.focus();
+  });
+</script>
+
+<style>
+  form { display: grid; gap: 1rem; max-width: 37rem; padding: clamp(1.5rem, 4vw, 3rem); background: var(--mist); border-top: 3px solid var(--orange); }
+  label { margin-bottom: -0.5rem; font-weight: 500; color: var(--navy); }
+  input { width: 100%; min-height: 3.25rem; padding: 0.75rem 1rem; background: var(--white); border: 1px solid var(--line-strong); border-radius: 0; }
+  input::placeholder { color: var(--text-muted); opacity: 1; }
+  input[aria-invalid='true'] { border: 2px solid var(--navy); }
+  .status:not(:empty) { padding: 1rem; background: var(--white); border-left: 3px solid var(--orange); }
+</style>
