@@ -9,7 +9,7 @@ them on GitHub in your browser, with nothing to install.
 
 - [Before launch](#before-launch)
 - [Update content](#update-content)
-- [Publish the site for the first time](#publish-the-site-for-the-first-time)
+- [How publishing works](#how-publishing-works)
 - [Use a custom domain](#use-a-custom-domain)
 - [Run it on your computer](#run-it-on-your-computer)
 - [How the project is organized](#how-the-project-is-organized)
@@ -108,41 +108,32 @@ a whole section starting at `- heading`. The page menu updates itself.
 to `content/images/`, then update `heroImage` and `heroImageAlt` in `home.yaml`.
 Smaller versions are created automatically.
 
-## Publish the site for the first time
+## How publishing works
 
-The site uses **GitHub Pages**. It is free for public repositories, connects
+- **Code:** https://github.com/UF-Consulting-Connect/uf-consulting-connect.github.io
+- **Website:** https://uf-consulting-connect.github.io/
+
+The site uses **GitHub Pages**, which is free for public repositories, connects
 directly to the code, and supports custom domains. (Private repositories need a
 paid GitHub plan.)
 
-1. Create an empty **public** repository on GitHub named `uf-consulting-connect`.
-   Do not add a README or license. An organization account makes later handover
-   easier than a personal one.
-2. In the new repository, open **Settings > Pages** and set **Source** to
-   **GitHub Actions**.
-3. Upload this project. The easiest way is [GitHub Desktop](https://desktop.github.com/):
-   **File > Add Local Repository**, choose this folder, then **Publish repository**
-   or push. From a terminal instead (replace `YOUR-ACCOUNT`):
+Every change saved to the `main` branch is checked and published automatically
+by `.github/workflows/deploy.yml`. Progress shows in the **Actions** tab.
 
-   ```bash
-   git remote add origin https://github.com/YOUR-ACCOUNT/uf-consulting-connect.git
-   git push -u origin main
-   ```
+To send changes made on a computer, use [GitHub Desktop](https://desktop.github.com/):
+**File > Add Local Repository**, choose the project folder, write a short
+summary, click **Commit to main**, then **Push origin**.
 
-4. Watch the **Actions** tab. When the run turns green, the site is at
-   `https://YOUR-ACCOUNT.github.io/uf-consulting-connect/`.
-
-If GitHub Desktop creates the repository for you, untick "Keep this code
-private", do step 2 afterward, and re-run the failed job from **Actions**.
-
-After this, every change saved to `main` is checked and published automatically
-by `.github/workflows/deploy.yml`.
+To publish a copy under a different account, create a public repository there,
+set **Settings > Pages > Source** to **GitHub Actions**, and push this project
+to its `main` branch.
 
 ## Use a custom domain
 
 1. Get the domain. A `ufl.edu` address must be approved and set up by UF.
 2. In **Settings > Pages > Custom domain**, enter it and save.
 3. At the domain's DNS provider, add a `CNAME` record pointing to
-   `YOUR-ACCOUNT.github.io`. (For a domain without a prefix like `www`, follow
+   `uf-consulting-connect.github.io`. (For a domain without a prefix like `www`, follow
    [GitHub's instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).)
 4. When the check passes, tick **Enforce HTTPS**.
 5. In **Actions > Publish website**, click **Run workflow** so page addresses
