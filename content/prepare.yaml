@@ -1,0 +1,57 @@
+# PREPARE PAGE
+#
+# The casebook and HIREWarrington links are in site.yaml.
+#
+# "resourceSections" can hold as many sections as you like. To add a resource,
+# copy an item inside a section. To add a new section (e.g. "Videos"), copy a
+# whole block starting at "- heading".
+
+title: Prepare
+summary: Guidance, casebooks, and practice tools for consulting recruiting.
+
+intro:
+  heading: Preparing for a Career in Consulting
+  paragraphs:
+    - >-
+      There is no single path to consulting. Successful candidates come from
+      diverse academic backgrounds and bring unique experiences, perspectives,
+      and skill sets. A strong starting point is to explore the consulting
+      industry, pursue meaningful involvement on campus, develop your
+      professional skills, and prepare for the interview process.
+    - >-
+      Whether you are just beginning to explore consulting or actively preparing
+      for recruiting, the resources below can help guide your journey. For
+      personalized guidance, book an appointment with a Business Career Services
+      (BCS) Career Coach or Career & Peer Mentor (CAP) on HIREWarrington.
+
+selfStudy:
+  heading: Self-Study Resources
+  intro: >-
+    Develop your case interviewing, analytical thinking, and problem-solving
+    skills at your own pace.
+
+resourceSections:
+  - heading: External Resources
+    intro: ""
+    items:
+      - name: Management Consulted
+        description: Consulting career guidance, recruiting insights, and interview preparation.
+        link: https://managementconsulted.com/
+      - name: RocketBlocks
+        description: Interactive exercises to strengthen mental math, structuring, and analytical skills.
+        link: https://www.rocketblocks.me/consulting.php
+
+  - heading: Public Casebooks
+    intro: >-
+      Explore casebooks from leading business schools to gain exposure to
+      different industries, business challenges, and interview formats.
+    items:
+      - name: University of Virginia (Darden)
+        description: ""
+        link: ""
+      - name: University of Pennsylvania (Wharton)
+        description: ""
+        link: ""
+      - name: University of Michigan (Ross)
+        description: ""
+        link: ""

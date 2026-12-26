@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------
+# SITE-WIDE SETTINGS
+# Used on every page: site name, casebook link, HIREWarrington link, menu.
+#
+# Leave a link as "" until you have it. The website then shows the button as
+# "Link coming soon" instead of a broken link.
+# ---------------------------------------------------------------------------
+
+name: UF Consulting Connect
+tagline: University of Florida
+description: >-
+  A central hub for University of Florida students exploring, preparing for,
+  and pursuing a career in consulting.
+
+# Official UF or Warrington logo for the header. Put the approved file in
+# content/images/ and type its file name here, e.g. "uf-logo.svg".
+# Leave as "" to show the text-only site name.
+headerLogo: ""
+headerLogoAlt: University of Florida
+
+# Shown at the bottom of every page.
+footerNotice: >-
+  UF Consulting Connect is a student-led initiative supporting the University
+  of Florida consulting community. It is not an official University of Florida
+  website.
+
+# THE CASEBOOK: replace once a year (see "Replace the casebook" in README.md).
+# "link" can be a web address (https://...) or a PDF placed in
+# public/casebooks/, written as "/casebooks/file-name.pdf".
+casebook:
+  title: 2026 University of Florida Consulting Casebook
+  producedBy: Produced by Career & Peer Mentors
+  buttonLabel: Access the UF Consulting Casebook
+  link: ""
+
+hireWarrington:
+  buttonLabel: Go to HIREWarrington
+  link: ""
+
+navigation:
+  - label: Home
+    path: /
+  - label: Consulting 101
+    path: /consulting-101/
+  - label: Consulting at UF
+    path: /consulting-at-uf/
+  - label: Prepare
+    path: /prepare/
+  - label: Peer Casing Portal
+    path: /peer-casing-portal/

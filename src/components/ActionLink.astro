@@ -1,0 +1,23 @@
+---
+/**
+ * Button-style link. When the link has not been provided yet it becomes a
+ * clearly labeled, non-clickable placeholder.
+ */
+import ExternalIcon from './ExternalIcon.astro';
+import { href, isExternal } from '../lib/links';
+interface Props { link: string; label: string; variant?: 'blue' | 'outline' | 'orange' }
+const { link, label, variant = 'blue' } = Astro.props;
+---
+{link ? (
+  <a class:list={['button', variant !== 'blue' && `button--${variant}`]} href={href(link)}>
+    {label}{isExternal(link) && <ExternalIcon />}
+  </a>
+) : (
+  <span class="pending"><span class="pending-label">{label}</span><span class="pending-note">Link coming soon</span></span>
+)}
+
+<style>
+  .pending { display: inline-grid; padding: 0.55rem 1.4rem; border: 2px dashed currentColor; line-height: 1.35; }
+  .pending-label { font-weight: 500; font-size: 1rem; }
+  .pending-note { font-size: 0.875rem; }
+</style>

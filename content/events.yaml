@@ -1,0 +1,28 @@
+# UPCOMING EVENTS & IMPORTANT DATES (shown on Consulting at UF)
+#
+# Events sort themselves by date and disappear the day after they happen.
+#
+# TO ADD THE FIRST EVENT: change "items: []" to "items:" and add a block below
+# it, using this pattern (without the # signs):
+#
+# items:
+#   - date: 2027-01-31            <- always YEAR-MONTH-DAY
+#     title: Name of the event
+#     type: Consulting workshop   <- must match one of the types listed below
+#     description: One or two sentences about the event.
+#     registrationLink: ""        <- optional: https://... or ""
+#
+# TO ADD ANOTHER: copy a block and paste it below. When no events are left,
+# change it back to "items: []".
+
+heading: Upcoming Events & Important Dates
+emptyMessage: No upcoming events have been posted yet.
+types:
+  - Student organization recruitment deadline
+  - Career & Peer Mentor event
+  - Consulting workshop
+  - Networking event
+  - Case competition
+  - Employer information session
+
+items: []

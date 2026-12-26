@@ -1,0 +1,88 @@
+# CONSULTING 101 PAGE (the questions and answers are in faqs.yaml)
+
+title: Consulting 101
+summary: What consultants do, the firms they work for, and how recruiting works.
+
+whatIsConsulting:
+  heading: What is Consulting?
+  paragraphs:
+    - >-
+      Consulting is the practice of helping organizations solve complex business
+      challenges, improve performance, and achieve their goals. Organizations
+      hire consultants to bring an objective, external perspective, combining
+      analytical thinking, creativity, and business expertise to develop
+      actionable solutions. Consultants work across a variety of industries
+      (consumer, healthcare, technology, financial services, etc.) and business
+      functions (strategy, operations, marketing, etc.).
+    - >-
+      Consulting is primarily project-based, with engagements typically lasting
+      several weeks to several months. Each project presents a unique challenge,
+      and the work involves a combination of independent analysis, collaborative
+      problem-solving, and client interaction.
+    - >-
+      For students entering the workforce, consulting offers a unique
+      opportunity to explore different industries and business functions,
+      develop transferable skills, collaborate with driven individuals, gain
+      exposure to senior business leaders, and potentially travel.
+
+firmTypes:
+  heading: Types of Consulting Firms
+  intro: >-
+    Consulting firms vary in size, specialization, and the types of clients they
+    serve. While many firms operate across multiple categories, the following
+    are some of the most common types.
+  items:
+    - name: Management & Strategy Consulting
+      description: >-
+        Focuses on solving high-level business challenges, such as growth
+        strategy, market entry, competitive positioning, organizational
+        transformation, and operational improvement. These firms often work
+        directly with senior executives to shape the future direction of an
+        organization.
+      examples:
+        - McKinsey & Company
+        - Boston Consulting Group (BCG)
+        - Bain & Company
+    - name: Big Four
+      description: >-
+        Offers a broad range of professional services, including strategy
+        consulting, technology implementation, financial advisory, risk
+        management, audit, and tax. Consulting engagements often combine
+        strategic recommendations with large-scale implementation.
+      examples:
+        - Deloitte
+        - PwC
+        - EY
+        - KPMG
+    - name: Boutique Consulting
+      description: >-
+        Typically smaller, more specialized firms that focus on particular
+        industries, business functions, or types of problems. These firms often
+        provide deep subject-matter expertise and opportunities to work in
+        smaller teams.
+      examples:
+        - ClearView Healthcare Partners
+        - Putnam
+        - The Cambridge Group
+    - name: Technology Consulting
+      description: >-
+        Helps organizations leverage technology to improve business performance.
+        Projects may involve digital transformation, artificial intelligence,
+        cybersecurity, cloud computing, and enterprise software implementation.
+      examples:
+        - Accenture
+        - IBM Consulting
+        - Capgemini
+        - Cognizant
+    - name: Economic & Financial Consulting
+      description: >-
+        Applies economic theory, financial analysis, and quantitative modeling
+        to complex business, legal, and regulatory challenges. Projects may
+        involve litigation, valuation, antitrust, restructuring, and financial
+        investigations.
+      examples:
+        - Analysis Group
+        - Cornerstone Research
+        - NERA Economic Consulting
+        - FTI Consulting
+        - Alvarez & Marsal

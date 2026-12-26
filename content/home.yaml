@@ -1,0 +1,30 @@
+# HOME PAGE
+
+heading: Welcome to the University of Florida Consulting Connect!
+intro: >-
+  The University of Florida Warrington College of Business Consulting Connect
+  aims to support your academic and professional journey toward a career in
+  consulting by providing a central hub for exploring, preparing for, and
+  pursuing a career in consulting.
+
+# File name of a photo in content/images/. Use only photos you may publish.
+heroImage: hero-group.jpg
+heroImageAlt: >-
+  A large group of students in business attire standing together in front of a
+  brick campus building and an alligator statue.
+
+cardsHeading: Find your starting point
+cards:
+  - title: Consulting 101
+    description: Learn what consulting is, the types of firms, and how recruiting works.
+    path: /consulting-101/
+  - title: Consulting at UF
+    description: Find student organizations, case competitions, and upcoming events on campus.
+    path: /consulting-at-uf/
+  - title: Prepare
+    description: Build your case interviewing skills with casebooks and self-study resources.
+    path: /prepare/
+  - title: Peer Casing Portal
+    description: Preview a tool for finding other UF students to practice cases with.
+    note: In development
+    path: /peer-casing-portal/

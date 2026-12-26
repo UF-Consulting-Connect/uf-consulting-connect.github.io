@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Section from '../components/Section.astro';
+import Faq from '../components/Faq.astro';
+import { consulting101 as page, faqs } from '../lib/content';
+import { richText } from '../lib/rich-text';
+const { whatIsConsulting, firmTypes } = page;
+---
+<Base title={page.title} description={page.summary}>
+  <PageHeader title={page.title} summary={page.summary} />
+  <SectionNav headings={[whatIsConsulting.heading, firmTypes.heading, faqs.heading]} />
+
+  <Section heading={whatIsConsulting.heading}>
+    <div class="prose">{whatIsConsulting.paragraphs.map((text) => <p>{text}</p>)}</div>
+  </Section>
+
+  <Section heading={firmTypes.heading} intro={firmTypes.intro} mist>
+    <ul class="firms">
+      {firmTypes.items.map((firm) => (
+        <li>
+          <h3>{firm.name}</h3>
+          <p>{firm.description}</p>
+          <div class="examples">
+            <p>Examples</p>
+            <ul>{firm.examples.map((example) => <li>{example}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section heading={faqs.heading}>
+    <div class="faqs">{faqs.items.map((item) => <Faq {...item} />)}</div>
+    <p class="closing" set:html={richText(faqs.closing)} />
+  </Section>
+</Base>
+
+<style>
+  .firms > li { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 15rem; gap: var(--space-2) var(--space-4); padding: var(--space-3); background: var(--white); border: 1px solid var(--line); }
+  .firms > li + li { border-top: 0; }
+  .examples { padding-left: var(--space-3); border-left: 3px solid var(--orange); font-size: 1rem; }
+  .examples p { font-size: var(--size-small); font-weight: 600; color: var(--navy); }
+  .faqs { max-width: 54rem; border-top: 1px solid var(--line); }
+  .closing { max-width: var(--measure); margin-top: var(--space-4); }
+  @media (max-width: 62rem) { .firms > li { grid-template-columns: 1fr; } }
+</style>

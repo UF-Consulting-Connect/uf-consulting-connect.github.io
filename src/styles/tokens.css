@@ -1,0 +1,36 @@
+/* DESIGN TOKENS: change colors, type, and spacing here, nowhere else. */
+:root {
+  /* University of Florida palette */
+  --navy: #011a3d;
+  --blue: #0021a5;
+  --blue-dark: #001a80;
+  --orange: #fa4616; /* 3.4:1 on white: decoration and large areas, never small text */
+
+  /* Neutrals */
+  --white: #fff;
+  --mist: #f2f7f9;
+  --line: #d0d5d9;
+  --line-strong: #6f7b87; /* 4.3:1 on white, for form controls */
+  --text: #1d2733;
+  --text-muted: #4a5663;
+
+  /* Typography */
+  --font: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --size-small: 0.9375rem;
+  --size-body: 1.0625rem;
+  --size-lead: 1.25rem;
+  --size-h3: 1.25rem;
+  --size-h2: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
+  --size-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+
+  /* Spacing and layout */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --page: 75rem;
+  --measure: 44rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}

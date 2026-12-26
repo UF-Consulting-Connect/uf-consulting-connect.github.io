@@ -1,0 +1,5 @@
+---
+interface Props { min?: string }
+---
+<ul class="card-grid" style={`--min: ${Astro.props.min ?? '18rem'}`}><slot /></ul>
+<style>.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--min), 100%), 1fr)); gap: var(--space-3); }</style>

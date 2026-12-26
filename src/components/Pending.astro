@@ -1,0 +1,6 @@
+---
+/** Shows a value, or a consistent "To be updated" label when it is empty. */
+interface Props { value?: string; label?: string }
+const { value, label = 'To be updated' } = Astro.props;
+---
+{value ? value : <span class="pending-text">{label}</span>}

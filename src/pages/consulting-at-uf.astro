@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionNav from '../components/SectionNav.astro';
+import Section from '../components/Section.astro';
+import CardGrid from '../components/CardGrid.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import EventList from '../components/EventList.astro';
+import { consultingAtUf as page, organizations, opportunities, events } from '../lib/content';
+---
+<Base title={page.title} description={page.summary}>
+  <PageHeader title={page.title} summary={page.summary} />
+  <SectionNav headings={[organizations.heading, opportunities.heading, events.heading]} />
+
+  <Section heading={organizations.heading}>
+    <CardGrid>
+      {organizations.items.map((org) => (
+        <ProfileCard
+          name={org.name}
+          logo={org.logo ?? null}
+          logoBackground={org.logoBackground}
+          description={org.description}
+          details={[
+            { label: 'Application Format', value: org.applicationFormat },
+            { label: 'Application Timeline', value: org.applicationTimeline },
+          ]}
+          contactLabel="Student Leader Contact"
+          contact={org.contact}
+          links={[
+            ...(org.website ? [{ label: 'Website', link: org.website }] : []),
+            { label: 'Instagram', link: org.instagram },
+          ]}
+        />
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section heading={opportunities.heading} mist>
+    <CardGrid min="22rem">
+      {opportunities.items.map((item) => (
+        <ProfileCard
+          name={item.name}
+          description={item.description}
+          details={[{ label: 'Application', value: item.application }]}
+          contactLabel="Contact"
+          contact={item.contact}
+          links={[{ label: 'Website', link: item.website }]}
+        />
+      ))}
+    </CardGrid>
+  </Section>
+
+  <Section heading={events.heading}><EventList /></Section>
+</Base>

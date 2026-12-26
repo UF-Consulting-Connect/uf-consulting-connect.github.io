@@ -1,0 +1,47 @@
+# STUDENT ORGANIZATIONS (shown on Consulting at UF)
+#
+# Leave anything you don't have yet as "". The website shows "To be updated".
+# To add an organization, copy a whole block (from "- name" to the last line
+# before the next "- name") and edit it. To remove one, delete its block.
+#
+# logo:            file name of an image in content/images/
+# logoBackground:  color behind the logo (only needed for non-white logos)
+# contact:         name and email of the student leader, with their permission
+
+heading: Student Organizations
+items:
+  - name: Gator Student Consulting Organization (GSCO)
+    logo: gsco.png
+    logoBackground: "#ffffff"
+    description: ""
+    applicationFormat: ""
+    applicationTimeline: ""
+    contact:
+      name: ""
+      email: ""
+    website: ""
+    instagram: https://www.instagram.com/uf_gsco/
+
+  - name: Rem on Campus
+    logo: rem-on-campus.png
+    logoBackground: "#09376b"
+    description: ""
+    applicationFormat: ""
+    applicationTimeline: ""
+    contact:
+      name: ""
+      email: ""
+    website: ""
+    instagram: https://www.instagram.com/remoncampusuf/
+
+  - name: 180 Degrees Consulting
+    logo: 180-degrees-consulting.png
+    logoBackground: "#ffffff"
+    description: ""
+    applicationFormat: ""
+    applicationTimeline: ""
+    contact:
+      name: ""
+      email: ""
+    website: ""
+    instagram: https://www.instagram.com/180dcuflorida/

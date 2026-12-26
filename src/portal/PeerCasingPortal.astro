@@ -1,0 +1,184 @@
+---
+/** Peer Casing Portal markup. Behavior is in portal.ts; see README.md here. */
+import { portal } from '../lib/content';
+import type { Profile } from './types';
+
+const { options, notice } = portal;
+const profiles: Profile[] = portal.fictionalProfiles.map((p, i) => ({ id: `demo-${i + 1}`, ...p }));
+// "<" is escaped so the data can never close the script tag.
+const data = JSON.stringify(profiles).replace(/</g, '\\u003c');
+const filters = [
+  { name: 'experience', label: 'Experience level', choices: options.experience },
+  { name: 'availability', label: 'Availability', choices: options.availability },
+  { name: 'timeline', label: 'Recruiting timeline', choices: options.timeline },
+  { name: 'format', label: 'Practice format', choices: options.format },
+];
+const facts = [
+  ['experience', 'Experience level'],
+  ['timeline', 'Recruiting timeline'],
+  ['availability', 'Availability'],
+  ['format', 'Practice format'],
+];
+const firstYear = Math.min(...profiles.map((p) => p.graduationYear));
+---
+<div class="container portal" id="portal">
+  <div class="notice">
+    <h2>{notice.heading}</h2>
+    <p>{notice.text}</p>
+  </div>
+
+  <noscript><p class="noscript">This prototype needs JavaScript to show its sample profiles.</p></noscript>
+
+  <div class="tabs" role="tablist" aria-label="Portal sections">
+    <button type="button" role="tab" id="tab-find" aria-controls="panel-find" aria-selected="true">Find a Casing Partner</button>
+    <button type="button" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="false" tabindex="-1">My Profile</button>
+  </div>
+
+  <section id="panel-find" role="tabpanel" aria-labelledby="tab-find">
+    <div class="find">
+      <form id="filters" class="filters" role="search" aria-label="Filter casing partners">
+        <div class="field">
+          <label for="f-search">Search by name or major</label>
+          <input id="f-search" name="search" type="search" autocomplete="off" />
+        </div>
+        {filters.map(({ name, label, choices }) => (
+          <div class="field">
+            <label for={`f-${name}`}>{label}</label>
+            <select id={`f-${name}`} name={name}>
+              <option value="">Any</option>
+              {choices.map((choice) => <option>{choice}</option>)}
+            </select>
+          </div>
+        ))}
+        <button class="button button--outline" type="reset">Clear filters</button>
+      </form>
+      <div>
+        <h2 class="results-heading">Casing partners</h2>
+        <p id="result-count" role="status"></p>
+        <ul id="results" class="results"></ul>
+        <p id="no-results" class="no-results" hidden>No sample profiles match. Try removing a filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+    <div class="edit">
+      <form id="profile-form" autocomplete="off">
+        <h2>Create or update your profile</h2>
+        <p>The name and major are fixed sample text, so no personal details are collected. Change the other fields to see how a profile would look.</p>
+        <div class="field"><label for="p-name">Student name (sample)</label><input id="p-name" name="name" value="Sample Student" readonly /></div>
+        <div class="field"><label for="p-major">Major (sample)</label><input id="p-major" name="major" value="Sample Major" readonly /></div>
+        <div class="field">
+          <label for="p-year">Graduation year</label>
+          <select id="p-year" name="graduationYear">{[0, 1, 2, 3].map((n) => <option>{firstYear + n}</option>)}</select>
+        </div>
+        <div class="field"><label for="p-exp">Case interview experience level</label><select id="p-exp" name="experience">{options.experience.map((c) => <option>{c}</option>)}</select></div>
+        <div class="field"><label for="p-time">Target recruiting timeline</label><select id="p-time" name="timeline">{options.timeline.map((c) => <option>{c}</option>)}</select></div>
+        <fieldset><legend>General availability</legend>{options.availability.map((c, i) => <label class="check"><input type="checkbox" name="availability" value={c} checked={i === 0} />{c}</label>)}</fieldset>
+        <fieldset><legend>Preferred practice format</legend>{options.format.map((c, i) => <label class="check"><input type="checkbox" name="format" value={c} checked={i === 0} />{c}</label>)}</fieldset>
+        <button class="button" type="submit">Test the save button</button>
+        <p id="profile-status" class="form-status" role="status"></p>
+      </form>
+      <div>
+        <h2>Profile preview</h2>
+        <ul id="profile-preview" class="results"></ul>
+      </div>
+    </div>
+  </section>
+
+  <template id="profile-card">
+    <li class="card">
+      <p class="label">Fictional profile</p>
+      <h3 data-field="name"></h3>
+      <p><span data-field="major"></span>, class of <span data-field="graduationYear"></span></p>
+      <dl>{facts.map(([field, label]) => <div><dt>{label}</dt><dd data-field={field}></dd></div>)}</dl>
+      <div class="actions">
+        <button type="button" class="button button--outline" data-action="view">View profile</button>
+        <button type="button" class="button" data-action="request">Request practice</button>
+      </div>
+    </li>
+  </template>
+
+  <dialog id="view-dialog" aria-labelledby="view-name">
+    <p class="label">Fictional profile</p>
+    <h2 id="view-name" data-field="name"></h2>
+    <dl>
+      <div><dt>Major</dt><dd data-field="major"></dd></div>
+      <div><dt>Graduation year</dt><dd data-field="graduationYear"></dd></div>
+      {facts.map(([field, label]) => <div><dt>{label}</dt><dd data-field={field}></dd></div>)}
+    </dl>
+    <div class="actions">
+      <button type="button" class="button" data-action="request">Request practice</button>
+      <button type="button" class="button button--outline" data-action="close">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="request-dialog" aria-labelledby="request-heading">
+    <form id="request-form">
+      <p class="label">Prototype: requests are not sent</p>
+      <h2 id="request-heading">Request a practice session with <span data-field="name"></span></h2>
+      <div class="field"><label for="r-availability">Time</label><select id="r-availability" name="availability"></select></div>
+      <div class="field"><label for="r-format">Format</label><select id="r-format" name="format"></select></div>
+      <p id="request-status" class="form-status" role="status"></p>
+      <div class="actions">
+        <button type="submit" class="button">Test the request button</button>
+        <button type="button" class="button button--outline" data-action="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="application/json" id="portal-data" set:html={data} />
+</div>
+
+<script>
+  import './portal.ts';
+</script>
+
+<style>
+  .portal { padding-block: var(--space-4) var(--space-6); }
+  h2 { font-size: 1.5rem; }
+  .notice, .noscript { padding: var(--space-2) var(--space-3); background: var(--mist); border-left: 6px solid var(--orange); }
+  .notice h2 { font-size: var(--size-h3); font-weight: 600; }
+  .notice p { max-width: 50rem; margin-top: 0.25rem; }
+  :global(html:not(.js)) .tabs, :global(html:not(.js)) [role='tabpanel'] { display: none; }
+
+  .tabs { display: flex; margin-block: var(--space-4); border-bottom: 1px solid var(--line-strong); }
+  .tabs button { padding: 0.8rem 1.25rem; background: none; border: 0; border-bottom: 4px solid transparent; font-weight: 500; color: var(--blue); cursor: pointer; }
+  .tabs button:hover { background: var(--mist); }
+  .tabs button[aria-selected='true'] { border-color: var(--orange); color: var(--navy); }
+
+  .find { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .filters { display: grid; gap: var(--space-2); padding: var(--space-3); background: var(--mist); }
+  .field { display: grid; gap: 0.35rem; }
+  label, legend { font-size: 1rem; font-weight: 500; color: var(--navy); }
+  input:not([type='checkbox']), select { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.7rem; background-color: var(--white); border: 1px solid var(--line-strong); border-radius: 0; }
+  input[readonly] { background: var(--mist); }
+  #result-count { color: var(--text-muted); }
+
+  .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: var(--space-3); margin-top: var(--space-2); }
+  .card { display: flex; flex-direction: column; padding: var(--space-3); border: 1px solid var(--line); }
+  .label { align-self: start; width: fit-content; margin-bottom: var(--space-1); padding: 0.1rem 0.5rem; border: 1px dashed var(--line-strong); font-size: 0.875rem; color: var(--text-muted); }
+  dl { margin-block: var(--space-2); }
+  dl > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-2); padding-block: 0.45rem; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.45; }
+  dt { font-weight: 500; color: var(--navy); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: auto; }
+  .card .actions .button { flex: 1 1 auto; padding-inline: 0.75rem; }
+  .no-results { margin-top: var(--space-2); padding: var(--space-3); border: 1px dashed var(--line-strong); }
+
+  .edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .edit form { display: grid; gap: var(--space-2); }
+  fieldset { margin: 0; padding: 0; border: 0; }
+  .check { display: flex; align-items: center; gap: 0.6rem; min-height: 2.25rem; font-weight: 400; color: inherit; }
+  .check input { width: 1.2rem; height: 1.2rem; accent-color: var(--blue); }
+  .edit .button { justify-self: start; }
+  .form-status:not(:empty) { padding: 0.8rem 1rem; background: var(--mist); border-left: 4px solid var(--orange); }
+
+  dialog { width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); overflow: auto; padding: var(--space-4); border: 0; border-top: 6px solid var(--orange); color: inherit; }
+  dialog::backdrop { background: rgb(1 26 61 / 0.7); }
+  dialog form { display: grid; gap: var(--space-2); }
+
+  @media (max-width: 52rem) {
+    .find, .edit { grid-template-columns: minmax(0, 1fr); }
+    .tabs button { flex: 1; padding-inline: 0.5rem; }
+  }
+</style>

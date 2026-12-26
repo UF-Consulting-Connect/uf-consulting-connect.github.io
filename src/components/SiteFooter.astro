@@ -1,0 +1,26 @@
+---
+import { site } from '../lib/content';
+import { href } from '../lib/links';
+---
+<footer class="site-footer on-navy">
+  <div class="container inner">
+    <div class="about">
+      <p class="name">{site.name}</p>
+      <p>{site.footerNotice}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>{site.navigation.map((item) => <li><a href={href(item.path)}>{item.label}</a></li>)}</ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy); color: var(--white); border-top: 4px solid var(--orange); font-size: var(--size-small); }
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); padding-block: var(--space-5); }
+  .about { max-width: 34rem; }
+  .name { margin-bottom: var(--space-1); font-size: 1.125rem; font-weight: 600; }
+  ul { columns: 2; column-gap: var(--space-5); }
+  a { display: inline-block; padding-block: 0.3rem; color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media (max-width: 48rem) { .inner { grid-template-columns: 1fr; } }
+</style>

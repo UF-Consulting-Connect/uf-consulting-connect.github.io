@@ -1,0 +1,61 @@
+---
+/** One organization or opportunity. Empty details show "To be updated". */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Pending from './Pending.astro';
+import ExternalIcon from './ExternalIcon.astro';
+import { href, isExternal } from '../lib/links';
+interface Props {
+  name: string;
+  /** Leave out for cards that have no logo area. Use null for a missing logo. */
+  logo?: ImageMetadata | null;
+  logoBackground?: string;
+  description: string;
+  details: { label: string; value: string }[];
+  contactLabel: string;
+  contact: { name: string; email: string };
+  links: { label: string; link: string }[];
+}
+const { name, logo, logoBackground, description, details, contactLabel, contact, links } = Astro.props;
+const hasContact = contact.name || contact.email;
+---
+<li class="profile">
+  {logo !== undefined && (
+    <div class="logo" style={`background-color: ${logoBackground ?? '#ffffff'}`}>
+      {logo ? <Image src={logo} alt={`${name} logo`} width={Math.min(logo.width, 480)} /> : <span class="pending-text">Logo to be added</span>}
+    </div>
+  )}
+  <div class="body">
+    <h3>{name}</h3>
+    <p><Pending value={description} label="Description to be updated" /></p>
+    <dl>
+      {details.map(({ label, value }) => <div><dt>{label}</dt><dd><Pending value={value} /></dd></div>)}
+      <div>
+        <dt>{contactLabel}</dt>
+        <dd>
+          {!hasContact && <Pending />}
+          {contact.name}{contact.name && contact.email && <br />}
+          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+        </dd>
+      </div>
+      {links.map(({ label, link }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{link ? <a href={href(link)}>Visit<span class="visually-hidden"> {name}</span> {label === 'Instagram' ? 'on Instagram' : 'website'}{isExternal(link) && <ExternalIcon />}</a> : <Pending />}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</li>
+
+<style>
+  .profile { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); }
+  .logo { display: grid; place-items: center; height: 11rem; padding: 1.25rem; border-bottom: 1px solid var(--line); }
+  .logo :global(img) { max-width: 100%; max-height: 8.5rem; width: auto; object-fit: contain; }
+  .body { display: flex; flex-direction: column; flex: 1; padding: var(--space-3); }
+  .body > p { margin-top: var(--space-1); }
+  dl { margin-top: var(--space-3); }
+  dl > div { padding-block: 0.7rem; border-top: 1px solid var(--line); }
+  dt { font-size: var(--size-small); font-weight: 600; color: var(--navy); }
+  dd { overflow-wrap: anywhere; }
+</style>

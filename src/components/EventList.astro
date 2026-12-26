@@ -1,0 +1,52 @@
+---
+/** Upcoming events. Past events are hidden in the visitor's browser each day. */
+import ActionLink from './ActionLink.astro';
+import { events } from '../lib/content';
+const format = (date: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...options });
+---
+<ul class="events" hidden={events.items.length === 0}>
+  {events.items.map((event) => (
+    <li data-date={event.date}>
+      <time datetime={event.date}>
+        <span class="month">{format(event.date, { month: 'short' })}</span>
+        <span class="day">{format(event.date, { day: 'numeric' })}</span>
+        <span class="year">{format(event.date, { year: 'numeric' })}</span>
+      </time>
+      <div>
+        <h3>{event.title}</h3>
+        <p class="type">{event.type}</p>
+        <p>{event.description}</p>
+      </div>
+      {event.registrationLink && <ActionLink link={event.registrationLink} label="Register" variant="outline" />}
+    </li>
+  ))}
+</ul>
+<div class="empty" hidden={events.items.length > 0}>
+  <p><strong>{events.emptyMessage}</strong></p>
+  <p>This section will list:</p>
+  <ul>{events.types.map((type) => <li>{type}s</li>)}</ul>
+</div>
+
+<script>
+  // Compare against today's date in Gainesville, not the visitor's time zone.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+  const items = [...document.querySelectorAll<HTMLElement>('.events > li')];
+  items.forEach((item) => { item.hidden = item.dataset.date! < today; });
+  if (items.every((item) => item.hidden)) {
+    document.querySelector<HTMLElement>('.events')!.hidden = true;
+    document.querySelector<HTMLElement>('.empty')!.hidden = false;
+  }
+</script>
+
+<style>
+  .events > li { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding-block: var(--space-3); border-top: 1px solid var(--line); }
+  time { display: grid; text-align: center; line-height: 1.2; color: var(--navy); border-right: 3px solid var(--orange); padding-right: 1rem; }
+  .day { font-size: 1.75rem; font-weight: 500; }
+  .month, .year, .type { font-size: var(--size-small); }
+  .type { color: var(--text-muted); }
+  .empty { padding: var(--space-3); border: 1px dashed var(--line-strong); }
+  .empty ul { columns: 18rem; margin-top: var(--space-1); padding-left: 1.2rem; list-style: disc; }
+  .empty p + p { margin-top: var(--space-1); }
+  @media (max-width: 40rem) { .events > li { grid-template-columns: 5rem minmax(0, 1fr); align-items: start; } .events > li > :nth-child(3) { grid-column: 2; justify-self: start; } }
+</style>

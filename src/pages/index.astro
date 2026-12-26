@@ -1,0 +1,50 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ActionLink from '../components/ActionLink.astro';
+import CasebookFeature from '../components/CasebookFeature.astro';
+import NavCard from '../components/NavCard.astro';
+import { home, site } from '../lib/content';
+---
+<Base>
+  <div class="hero on-navy">
+    <div class="text">
+      <h1>{home.heading}</h1>
+      <p>{home.intro}</p>
+      <ActionLink link={site.casebook.link} label={site.casebook.buttonLabel} variant="orange" />
+    </div>
+    <Picture src={home.heroImage} alt={home.heroImageAlt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]}
+      sizes="(max-width: 62rem) 100vw, 58vw" loading="eager" fetchpriority="high" />
+  </div>
+
+  <section class="section" aria-labelledby="start">
+    <div class="container">
+      <h2 id="start">{home.cardsHeading}</h2>
+      <div class="section__body">
+        <ul class="cards">{home.cards.map((card) => <NavCard {...card} />)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="container casebook"><CasebookFeature /></div>
+</Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); background: var(--navy); color: var(--white); border-bottom: 4px solid var(--orange); }
+  /* Left edge lines up with the site name in the header. */
+  .text { align-self: center; padding: var(--space-4) var(--space-4) var(--space-4) max(var(--gutter), (100vw - var(--page)) / 2); }
+  h1 { color: inherit; font-size: clamp(1.875rem, 1.2rem + 1.7vw, 2.75rem); }
+  .text p { margin-block: var(--space-2) var(--space-3); }
+  .hero :global(picture) { display: block; }
+  .hero :global(img) { width: 100%; height: 100%; min-height: 100%; max-height: 42rem; object-fit: cover; object-position: 50% 75%; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .casebook { padding-bottom: var(--space-6); }
+  @media (max-width: 62rem) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { grid-template-columns: 1fr; }
+    .hero :global(picture) { order: -1; }
+    .hero :global(img) { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+    .text { max-width: 46rem; padding: var(--space-4) var(--gutter) var(--space-5); }
+  }
+  @media (max-width: 36rem) { .cards { grid-template-columns: 1fr; } }
+</style>

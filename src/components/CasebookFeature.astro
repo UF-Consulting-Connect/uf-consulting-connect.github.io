@@ -1,0 +1,22 @@
+---
+/** The featured UF Consulting Casebook banner (Home and Prepare). */
+import ActionLink from './ActionLink.astro';
+import { site } from '../lib/content';
+interface Props { level?: 2 | 3 }
+const Heading = `h${Astro.props.level ?? 2}` as 'h2' | 'h3';
+const { title, producedBy, buttonLabel, link } = site.casebook;
+---
+<div class="casebook on-navy">
+  <div>
+    <Heading>{title}</Heading>
+    {producedBy && <p>{producedBy}</p>}
+  </div>
+  <ActionLink link={link} label={buttonLabel} variant="orange" />
+</div>
+
+<style>
+  .casebook { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); padding: clamp(1.5rem, 4vw, 2.75rem); background: var(--navy); color: var(--white); border-left: 8px solid var(--orange); }
+  .casebook > div { flex: 1 1 20rem; }
+  h2, h3 { color: inherit; font-size: var(--size-h2); font-weight: 400; line-height: 1.2; }
+  p { margin-top: var(--space-1); }
+</style>

@@ -1,0 +1,38 @@
+# FREQUENTLY ASKED QUESTIONS (shown on Consulting 101)
+#
+# To add one, copy a whole block (from "- question" to the end of its answer),
+# paste it below the last one, and edit the text. Keep the spacing the same.
+#
+# Links inside text:  [words to click](/prepare/)  or  [words](https://...)
+# [HIREWarrington](@hirewarrington) uses the link saved in site.yaml.
+
+heading: Frequently Asked Questions
+items:
+  - question: When does internship recruiting take place?
+    answer: >-
+      Recruiting timelines vary by firm and can change each year. MBB firms
+      typically begin recruiting for junior-year summer internships during
+      students' sophomore spring (March to May). Big Four and boutique firms
+      often recruit between sophomore spring and junior fall. Students are
+      encouraged to monitor firm websites and application deadlines early.
+
+  - question: What is the interview process like?
+    answer: >-
+      While the interview process varies by firm, most consulting interviews
+      include a combination of behavioral and case interviews. Behavioral
+      interviews assess your experiences, interpersonal skills, and leadership
+      abilities, while case interviews evaluate your analytical thinking,
+      problem-solving, and communication skills.
+
+  - question: What is a case interview?
+    answer: >-
+      A case interview simulates a real-world business challenge, such as
+      declining profitability or entering a new market. Candidates are expected
+      to structure the problem, analyze relevant information, develop insights,
+      and present a recommendation. Firms are interested not only in your final
+      answer but also in how you approach and communicate your thinking.
+
+closing: >-
+  To learn more and begin practicing, visit the [Prepare page](/prepare/) or
+  book an appointment with a Career & Peer Mentor on
+  [HIREWarrington](@hirewarrington).

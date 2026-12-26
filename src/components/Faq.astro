@@ -1,0 +1,20 @@
+---
+/** Expandable question. Uses the browser's own <details>, so no script is needed. */
+import { richText } from '../lib/rich-text';
+interface Props { question: string; answer: string }
+const { question, answer } = Astro.props;
+---
+<details>
+  <summary><h3>{question}</h3></summary>
+  <p set:html={richText(answer)} />
+</details>
+
+<style>
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border: solid var(--blue); border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }
+  details[open] summary::after { transform: translateY(25%) rotate(225deg); }
+  summary:hover h3 { text-decoration: underline; text-underline-offset: 0.18em; }
+  p { max-width: var(--measure); padding-bottom: 1.4rem; }
+</style>
