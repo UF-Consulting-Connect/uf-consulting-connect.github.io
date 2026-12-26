@@ -11,13 +11,12 @@ interface Props {
   logo?: ImageMetadata | null;
   logoBackground?: string;
   description: string;
-  details: { label: string; value: string }[];
-  contactLabel: string;
-  contact: { name: string; email: string };
+  details?: { label: string; value: string }[];
+  contactLabel?: string;
+  contact?: { name: string; email: string };
   links: { label: string; link: string }[];
 }
-const { name, logo, logoBackground, description, details, contactLabel, contact, links } = Astro.props;
-const hasContact = contact.name || contact.email;
+const { name, logo, logoBackground, description, details = [], contactLabel, contact, links } = Astro.props;
 ---
 <li class="profile">
   {logo !== undefined && (
@@ -30,14 +29,14 @@ const hasContact = contact.name || contact.email;
     <p><Pending value={description} label="Description to be updated" /></p>
     <dl>
       {details.map(({ label, value }) => <div><dt>{label}</dt><dd><Pending value={value} /></dd></div>)}
-      <div>
+      {contact && <div>
         <dt>{contactLabel}</dt>
         <dd>
-          {!hasContact && <Pending />}
+          {!contact.name && !contact.email && <Pending />}
           {contact.name}{contact.name && contact.email && <br />}
           {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
         </dd>
-      </div>
+      </div>}
       {links.map(({ label, link }) => (
         <div>
           <dt>{label}</dt>

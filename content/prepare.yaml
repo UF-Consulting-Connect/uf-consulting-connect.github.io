@@ -40,18 +40,30 @@ resourceSections:
       - name: RocketBlocks
         description: Interactive exercises to strengthen mental math, structuring, and analytical skills.
         link: https://www.rocketblocks.me/consulting.php
+      - name: Crafting Cases
+        description: Free 7-day intro to consulting course, focused on case interviews.
+        link: https://www.craftingcases.com/
+      - name: "Hacking the Case Interview: Your Shortcut Guide to Mastering Consulting Interviews"
+        description: A book by Taylor Warfield on preparing for consulting case interviews.
+        link: https://www.hackingthecaseinterview.com/pages/books
 
   - heading: Public Casebooks
     intro: >-
       Explore casebooks from leading business schools to gain exposure to
       different industries, business challenges, and interview formats.
     items:
-      - name: University of Virginia (Darden)
+      # Label: University - Business School (Year)
+      # Link only to copies the school or club has published itself, or that you
+      # have written permission to share. Most casebooks are club property.
+      - name: University of Virginia - Darden (2018–2019)
+        description: ""
+        link: https://economics.virginia.edu/sites/economics.as.virginia.edu/files/inline-files/Darden-Case-Book-2018-2019.pdf
+      - name: University of Pennsylvania - Wharton (2024–2025)
         description: ""
         link: ""
-      - name: University of Pennsylvania (Wharton)
+      - name: Northwestern University - Kellogg (2020)
         description: ""
         link: ""
-      - name: University of Michigan (Ross)
+      - name: University of Michigan - Ross
         description: ""
         link: ""

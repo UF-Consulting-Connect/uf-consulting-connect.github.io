@@ -24,8 +24,8 @@ published before this list is finished.
 | --- | --- |
 | Casebook link or PDF | `content/site.yaml` |
 | Descriptions, applications, and contacts for GSCO, Rem on Campus, and 180 Degrees | `content/organizations.yaml` |
-| Descriptions and applications for both competition teams; website and contact for Business Ethics | `content/opportunities.yaml` |
-| Darden, Wharton, and Ross casebook links | `content/prepare.yaml` |
+| Descriptions for both case competition teams | `content/opportunities.yaml` |
+| Wharton, Kellogg, and Ross casebook links, or written permission to host the PDFs | `content/prepare.yaml` |
 | Events | `content/events.yaml` |
 
 Also confirm:
@@ -100,6 +100,10 @@ versions stay in the project's history even after deletion.
 
 **Add resources or a new resource section.** In `prepare.yaml`, copy an item, or
 a whole section starting at `- heading`. The page menu updates itself.
+
+**Share another school's casebook.** Link to a copy that school published itself, or
+get the club's written permission before uploading a PDF. Many casebooks say
+inside that they may not be shared.
 
 **Change the homepage photo.** Upload a landscape photo at least 1600 pixels wide
 to `content/images/`, then update `heroImage` and `heroImageAlt` in `home.yaml`.

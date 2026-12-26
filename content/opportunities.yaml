@@ -1,20 +1,12 @@
-# OTHER WAYS TO GET INVOLVED (shown on Consulting at UF)
-# Works like organizations.yaml: leave unknown details as "".
+# CASE COMPETITION TEAMS (shown on Consulting at UF)
+# Leave a description or website as "" until you have it.
 
-heading: Other Ways to Get Involved
+heading: Case Competition Teams
 items:
+  - name: Heavener International Case Competition Team
+    description: ""
+    website: https://warrington.ufl.edu/current-students/undergraduate/international-case-competition/#the-experience
+
   - name: Business Ethics Case Competition Team
     description: ""
-    application: ""
-    contact:
-      name: ""
-      email: ""
-    website: ""
-
-  - name: Heavener International Case Competition Team (HICC)
-    description: ""
-    application: ""
-    contact:
-      name: Sean Limon
-      email: sean.limon@warrington.ufl.edu
-    website: https://warrington.ufl.edu/current-students/undergraduate/international-case-competition/#the-experience
+    website: https://warrington.ufl.edu/current-students/undergraduate/business-ethics-ambassadors/

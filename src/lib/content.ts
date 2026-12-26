@@ -132,8 +132,6 @@ export const opportunities = load('opportunities.yaml', z.object({
   items: z.array(z.object({
     name: required,
     description: optional,
-    application: optional,
-    contact,
     website: optionalLink,
   })),
 }));
