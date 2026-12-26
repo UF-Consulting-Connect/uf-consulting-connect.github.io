@@ -1,14 +1,15 @@
 ---
 import ExternalIcon from './ExternalIcon.astro';
 import { href, isExternal } from '../lib/links';
-interface Props { items: { name: string; description: string; link: string }[] }
+interface Props { items: { name: string; description?: string; link?: string }[] }
+// link: "" means the link is still to come; no link at all means plain text.
 ---
 <ul>
   {Astro.props.items.map(({ name, description, link }) => (
     <li>
       <h3>{link ? <a href={href(link)}>{name}{isExternal(link) && <ExternalIcon />}</a> : name}</h3>
       {description && <p>{description}</p>}
-      {!link && <p><span class="pending-text">Link coming soon</span></p>}
+      {link === '' && <p><span class="pending-text">Link coming soon</span></p>}
     </li>
   ))}
 </ul>

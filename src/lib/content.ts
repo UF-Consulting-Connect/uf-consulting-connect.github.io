@@ -167,7 +167,7 @@ export const prepare = load('prepare.yaml', z.object({
   resourceSections: z.array(z.object({
     heading: required,
     intro: optional,
-    items: z.array(z.object({ name: required, description: optional, link: optionalLink })),
+    items: z.array(z.object({ name: required, description: optional.optional(), link: optionalLink.optional() })),
   })),
 }));
 

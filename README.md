@@ -25,7 +25,6 @@ published before this list is finished.
 | Casebook link or PDF | `content/site.yaml` |
 | Descriptions, applications, and contacts for GSCO, Rem on Campus, and 180 Degrees | `content/organizations.yaml` |
 | Descriptions for both case competition teams | `content/opportunities.yaml` |
-| Wharton, Kellogg, and Ross casebook links, or written permission to host the PDFs | `content/prepare.yaml` |
 | Events | `content/events.yaml` |
 
 Also confirm:
@@ -101,7 +100,8 @@ versions stay in the project's history even after deletion.
 **Add resources or a new resource section.** In `prepare.yaml`, copy an item, or
 a whole section starting at `- heading`. The page menu updates itself.
 
-**Share another school's casebook.** Link to a copy that school published itself, or
+**Share another school's casebook.** These are listed by name only. To add a link,
+put a `link:` line under the name. Link to a copy that school published itself, or
 get the club's written permission before uploading a PDF. Many casebooks say
 inside that they may not be shared.
 
