@@ -1,19 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import ActionLink from '../components/ActionLink.astro';
 import Banner from '../components/Banner.astro';
 import CasebookFeature from '../components/CasebookFeature.astro';
 import Intro from '../components/Intro.astro';
 import NavCard from '../components/NavCard.astro';
 import Section from '../components/Section.astro';
-import { home, site } from '../lib/content';
+import { home } from '../lib/content';
 ---
 <Base>
   <Banner title={home.bannerTitle} image={home.heroImage} alt={home.heroImageAlt} home />
 
-  <Intro heading={home.heading} lead={home.intro}>
-    <ActionLink link={site.casebook.link} label={site.casebook.buttonLabel} />
-  </Intro>
+  <Intro heading={home.heading} lead={home.intro} />
 
   <Section heading={home.cardsHeading}>
     <ul class="cards">{home.cards.map((card) => <NavCard {...card} />)}</ul>

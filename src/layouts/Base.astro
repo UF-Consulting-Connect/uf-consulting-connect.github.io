@@ -1,6 +1,7 @@
 ---
 /** The frame around every page: metadata, header, footer. */
 import '@fontsource/ibm-plex-sans/latin-300.css';
+import '@fontsource/ibm-plex-sans/latin-300-italic.css';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-500.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
@@ -35,7 +36,8 @@ const share = await getImage({ src: home.heroImage, width: 1200, height: 630, fi
     <meta property="og:image:alt" content={home.heroImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#011a3d" />
-    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={href('/favicon.png')} />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
     <link rel="sitemap" href={href('/sitemap-index.xml')} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>

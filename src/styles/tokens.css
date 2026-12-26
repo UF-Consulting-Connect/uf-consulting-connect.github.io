@@ -37,4 +37,5 @@
   --gutter: clamp(1.5rem, 0.27rem + 5.26vw, 5rem);
   --header-height: 7.75rem;
 }
-@media (max-width: 62rem) { :root { --header-height: 5.5rem; } }
+/* Same width as the phone menu breakpoint in SiteHeader.astro */
+@media (max-width: 74rem) { :root { --header-height: 5.5rem; } }
